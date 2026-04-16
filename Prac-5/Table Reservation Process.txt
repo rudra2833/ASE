@@ -1,0 +1,123 @@
+@startuml
+actor "Registered User" as RU
+participant "Restaurant Booking Portal" as Portal
+participant "ReservationService" as Reservation
+participant "Payment Gateway" as Payment
+database "RestaurantDB" as DB
+participant "Restaurant Manager Portal" as Manager
+
+RU -> Portal : view Restaurant Portal
+activate Portal
+
+RU -> Portal : reserveTable(date, time, guests)
+Portal -> Reservation : createReservationRequest(details)
+activate Reservation
+
+Reservation -> Payment : processPayment(amount)
+activate Payment
+Payment --> Reservation : payment Success
+deactivate Payment
+
+Reservation -> Manager : checkTableAvailability()
+activate Manager
+Manager --> Reservation : approval Status
+deactivate Manager
+
+alt [Approved]
+
+    Reservation -> DB : storeReservation(details)
+    activate DB
+    DB --> Reservation : reservationID
+    deactivate DB
+
+    DB -> Manager : newReservationRequest(details)
+    activate Manager
+
+    Manager -> DB : reservation Confirmed()
+    deactivate Manager
+
+    Manager -> RU : confirmation + notification
+
+else [Rejected]
+
+    Reservation --> Portal : reservation Rejected
+    Portal --> RU : Select Another Slot
+
+end
+
+deactivate Reservation
+deactivate Portal
+
+@enduml
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+NEW++++++++++++++++++++++++++++++++++++++++:
+@startuml
+actor "Registered User" as RU
+participant "Restaurant Booking Portal" as Portal
+participant "ReservationService" as Reservation
+participant "Payment Gateway" as Payment
+database "RestaurantDB" as DB
+participant "Restaurant Manager Portal" as Manager
+
+RU -> Portal : view Restaurant Portal
+activate Portal
+
+RU -> Portal : reserveTable(date, time, guests)
+Portal -> Reservation : createReservationRequest(details)
+activate Reservation
+
+Reservation -> Payment : processPayment(amount)
+activate Payment
+Payment --> Reservation : payment Success
+deactivate Payment
+
+
+    Reservation -> DB : storeReservation(details)
+    activate DB
+    DB --> Reservation : reservationID
+    deactivate DB
+
+    DB -> Manager : newReservation(details)
+    Reservation -> RU : reservation Confirmed(ID) + notification
+
+
+deactivate Reservation
+deactivate Portal
+
+@enduml

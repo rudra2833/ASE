@@ -1,0 +1,44 @@
+@startuml
+actor Admin
+participant "Admin Login UI" as UI
+participant "AuthService" as Auth
+database "AdminDB" as DB
+participant "RoleManager" as Role
+participant "AdminDashboard"
+
+Admin -> UI : enterCredentials(email,password)
+activate UI
+
+UI -> Auth : authenticateAdmin()
+activate Auth
+
+Auth -> DB : fetchAdminRecord(email)
+activate DB
+DB --> Auth : adminDetails
+deactivate DB
+
+Auth -> Auth : verifyPassword()
+
+alt Authentication Successful
+    Auth -> Role : identifyAdminRole()
+    activate Role
+    Role --> Auth : roleType, serviceType, city
+    deactivate Role
+
+    alt Super Admin
+        Auth --> UI : redirectToSuperAdminDashboard()
+        UI -> AdminDashboard : openControlPanel()
+    else Sub Admin
+        Auth --> UI : redirectToServiceDashboard(serviceType)
+        UI -> AdminDashboard : openServiceManagement()
+    end
+
+    UI --> Admin : Login Successful
+else Authentication Failed
+    Auth --> UI : authenticationFailed
+    UI --> Admin : Error Message
+end
+
+deactivate Auth
+deactivate UI
+@enduml

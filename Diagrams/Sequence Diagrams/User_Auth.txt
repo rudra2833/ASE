@@ -1,0 +1,33 @@
+@startuml
+actor User
+participant "Login UI" as UI
+participant "AuthService" as Auth
+database "UserDB" as DB
+participant "SessionManager" as Session
+
+User -> UI : enterCredentials(email,password)
+activate UI
+
+UI -> Auth : validateCredentials(email,password)
+activate Auth
+
+Auth -> DB : fetchUser(email)
+activate DB
+DB --> Auth : userRecord
+deactivate DB
+
+Auth -> Auth : verifyPassword()
+
+alt Valid Credentials
+    Auth -> Session : createSession()
+    Session --> Auth : sessionToken
+    Auth --> UI : authenticationSuccess(token)
+    UI --> User : Login Successful
+else Invalid Credentials
+    Auth --> UI : authenticationFailed()
+    UI --> User : Error Message
+end
+
+deactivate Auth
+deactivate UI
+@enduml

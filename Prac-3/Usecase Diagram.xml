@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="2339" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- SYSTEM BOUNDARY                                -->
+    <!-- ══════════════════════════════════════════════ -->
+    <mxCell id="sys" value="«system» Luxury Resort &amp; Hospitality Management Platform"
+      style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fontSize=13;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;swimlaneLine=0;"
+      vertex="1" parent="1">
+      <mxGeometry x="280" y="40" width="1100" height="1960" as="geometry" />
+    </mxCell>
+    <mxCell id="sys_body" value=""
+      style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;top=0;left=0;right=0;bottom=0;"
+      vertex="1" parent="sys">
+      <mxGeometry y="30" width="1100" height="1930" as="geometry" />
+    </mxCell>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- SECTION LABELS                                 -->
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- Guest Section -->
+    <mxCell id="sec_guest" value="Guest User Functions"
+      style="text;html=1;strokeColor=#000000;fillColor=#f5f5f5;align=left;verticalAlign=middle;spacingLeft=8;fontSize=10;fontStyle=2;dashed=1;dashPattern=6 3;"
+      vertex="1" parent="1">
+      <mxGeometry x="290" y="80" width="1070" height="360" as="geometry" />
+    </mxCell>
+
+    <!-- Registered Section -->
+    <mxCell id="sec_reg" value="Registered User Functions"
+      style="text;html=1;strokeColor=#000000;fillColor=#f5f5f5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=10;fontStyle=2;dashed=1;dashPattern=6 3;"
+      vertex="1" parent="1">
+      <mxGeometry x="290" y="460" width="1070" height="980" as="geometry" />
+    </mxCell>
+
+    <!-- Admin Section -->
+    <mxCell id="sec_admin" value="Admin Functions"
+      style="text;html=1;strokeColor=#000000;fillColor=#f5f5f5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=10;fontStyle=2;dashed=1;dashPattern=6 3;"
+      vertex="1" parent="1">
+      <mxGeometry x="290" y="1460" width="1070" height="520" as="geometry" />
+    </mxCell>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- ACTOR: Guest User                              -->
+    <!-- ══════════════════════════════════════════════ -->
+    <mxCell id="actor_guest" value="Guest User&#xa;(Unregistered)"
+      style="shape=mxgraph.flowchart.start_2;fillColor=#ffffff;strokeColor=#000000;fontSize=12;fontStyle=1;labelPosition=bottom;verticalLabelPosition=bottom;verticalAlign=top;align=center;"
+      vertex="1" parent="1">
+      <mxGeometry x="90" y="210" width="40" height="60" as="geometry" />
+    </mxCell>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- ACTOR: Registered User                         -->
+    <!-- ══════════════════════════════════════════════ -->
+    <mxCell id="actor_reg" value="Registered&#xa;User"
+      style="shape=mxgraph.flowchart.start_2;fillColor=#ffffff;strokeColor=#000000;fontSize=12;fontStyle=1;labelPosition=bottom;verticalLabelPosition=bottom;verticalAlign=top;align=center;"
+      vertex="1" parent="1">
+      <mxGeometry x="90" y="880" width="40" height="60" as="geometry" />
+    </mxCell>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- GENERALIZATION: Registered inherits Guest      -->
+    <!-- ══════════════════════════════════════════════ -->
+    <mxCell id="gen_reg_guest" value="«extends»"
+      style="endArrow=open;endFill=0;endSize=12;startArrow=none;edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;fontColor=#000000;fontSize=9;"
+      edge="1" source="actor_reg" target="actor_guest" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- ACTOR: Admin                                   -->
+    <!-- ══════════════════════════════════════════════ -->
+    <mxCell id="actor_admin" value="Admin"
+      style="shape=mxgraph.flowchart.start_2;fillColor=#ffffff;strokeColor=#000000;fontSize=12;fontStyle=1;labelPosition=bottom;verticalLabelPosition=bottom;verticalAlign=top;align=center;"
+      vertex="1" parent="1">
+      <mxGeometry x="90" y="1680" width="40" height="60" as="geometry" />
+    </mxCell>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- ACTOR: Super Admin (inside boundary)           -->
+    <!-- ══════════════════════════════════════════════ -->
+    <mxCell id="actor_superadmin" value="Super Admin"
+      style="shape=mxgraph.flowchart.start_2;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;labelPosition=bottom;verticalLabelPosition=bottom;verticalAlign=top;align=center;"
+      vertex="1" parent="1">
+      <mxGeometry x="415" y="1490" width="32" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- ACTOR: Sub Admin (inside boundary) -->
+    <mxCell id="actor_subadmin" value="Sub Admin"
+      style="shape=mxgraph.flowchart.start_2;fillColor=#ffffff;strokeColor=#000000;fontSize=11;fontStyle=1;labelPosition=bottom;verticalLabelPosition=bottom;verticalAlign=top;align=center;"
+      vertex="1" parent="1">
+      <mxGeometry x="415" y="1700" width="32" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- Admin → Super Admin generalization -->
+    <mxCell id="gen_admin_super" value=""
+      style="endArrow=open;endFill=0;endSize=10;startArrow=none;strokeColor=#000000;"
+      edge="1" source="actor_admin" target="actor_superadmin" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Admin → Sub Admin generalization -->
+    <mxCell id="gen_admin_sub" value=""
+      style="endArrow=open;endFill=0;endSize=10;startArrow=none;strokeColor=#000000;"
+      edge="1" source="actor_admin" target="actor_subadmin" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- USE CASES – GUEST USER                         -->
+    <!-- ══════════════════════════════════════════════ -->
+
+    <mxCell id="uc1" value="View SPA &amp; Wellness Services"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="490" y="98" width="190" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="uc2" value="View Room Details"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="490" y="158" width="190" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="uc3" value="View Restaurants"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="490" y="218" width="190" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="uc4" value="View Events &amp; Wedding Services"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="490" y="278" width="190" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="uc5" value="Search Available Rooms"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="490" y="338" width="190" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="uc6" value="Register Account"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="490" y="398" width="190" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="uc7" value="Login"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="750" y="398" width="150" height="44" as="geometry" />
+    </mxCell>
+
+    <!-- Validate Credentials (include from Login) -->
+    <mxCell id="uc8" value="«include»&#xa;Validate Credentials"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;fontStyle=2;dashed=1;"
+      vertex="1" parent="1">
+      <mxGeometry x="980" y="398" width="180" height="44" as="geometry" />
+    </mxCell>
+
+    <!-- Guest → UCs -->
+    <mxCell id="e_g1" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_guest" target="uc1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_g2" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_guest" target="uc2" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_g3" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_guest" target="uc3" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_g4" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_guest" target="uc4" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_g5" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_guest" target="uc5" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_g6" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_guest" target="uc6" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_g7" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_guest" target="uc7" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+    <!-- Login → Validate Credentials (include) -->
+    <mxCell id="e_inc1" value="«include»" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;dashed=1;fontSize=9;" edge="1" source="uc7" target="uc8" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- USE CASES – REGISTERED USER                    -->
+    <!-- ══════════════════════════════════════════════ -->
+
+    <mxCell id="ucr1" value="Manage Profile"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="490" y="480" width="190" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ucr2" value="View Loyalty Points"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="490" y="540" width="190" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ucr3" value="Redeem Loyalty Points"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="490" y="600" width="190" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ucr4" value="Book Room"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="490" y="660" width="190" height="44" as="geometry" />
+    </mxCell>
+
+    <!-- Check Room Availability (include) -->
+    <mxCell id="ucr4b" value="«include»&#xa;Check Room Availability"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;fontStyle=2;dashed=1;"
+      vertex="1" parent="1">
+      <mxGeometry x="760" y="660" width="200" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ucr5" value="Cancel Room Booking"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="490" y="720" width="190" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ucr6" value="Book SPA Appointment"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="490" y="780" width="190" height="44" as="geometry" />
+    </mxCell>
+
+    <!-- Check SPA Slots (include) -->
+    <mxCell id="ucr6b" value="«include»&#xa;Check SPA Slot Availability"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;fontStyle=2;dashed=1;"
+      vertex="1" parent="1">
+      <mxGeometry x="760" y="780" width="200" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ucr7" value="Cancel SPA Appointment"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="490" y="840" width="190" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ucr8" value="Reserve Dine-in Table"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="490" y="900" width="190" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ucr9" value="Browse Menu"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="490" y="960" width="190" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ucr10" value="Order Food Online"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="490" y="1020" width="190" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ucr11" value="Track Food Order"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="490" y="1080" width="190" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ucr12" value="Submit Event &amp; Wedding Inquiry"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="490" y="1140" width="190" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ucr13" value="Submit Off-Site Catering Inquiry"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="490" y="1200" width="190" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ucr14" value="Logout"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="490" y="1260" width="190" height="44" as="geometry" />
+    </mxCell>
+
+    <!-- Registered → UCs -->
+    <mxCell id="e_r1"  style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_reg" target="ucr1"  parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_r2"  style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_reg" target="ucr2"  parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_r3"  style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_reg" target="ucr3"  parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_r4"  style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_reg" target="ucr4"  parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_r5"  style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_reg" target="ucr5"  parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_r6"  style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_reg" target="ucr6"  parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_r7"  style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_reg" target="ucr7"  parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_r8"  style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_reg" target="ucr8"  parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_r9"  style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_reg" target="ucr9"  parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_r10" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_reg" target="ucr10" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_r11" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_reg" target="ucr11" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_r12" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_reg" target="ucr12" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_r13" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_reg" target="ucr13" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_r14" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_reg" target="ucr14" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+    <!-- include: Book Room → Check Room Availability -->
+    <mxCell id="e_inc2" value="«include»" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;dashed=1;fontSize=9;" edge="1" source="ucr4" target="ucr4b" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+    <!-- include: Book SPA → Check SPA Slot -->
+    <mxCell id="e_inc3" value="«include»" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;dashed=1;fontSize=9;" edge="1" source="ucr6" target="ucr6b" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- PAYMENT (shared include target)                -->
+    <!-- ══════════════════════════════════════════════ -->
+    <mxCell id="uc_pay" value="Payment"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontSize=13;fontStyle=1;strokeWidth=2;"
+      vertex="1" parent="1">
+      <mxGeometry x="1000" y="930" width="160" height="50" as="geometry" />
+    </mxCell>
+
+    <!-- Redeem → Payment -->
+    <mxCell id="e_pay1" value="«include»" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;dashed=1;fontSize=9;" edge="1" source="ucr3" target="uc_pay" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+    <!-- Reserve Dine-in → Payment -->
+    <mxCell id="e_pay2" value="«include»" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;dashed=1;fontSize=9;" edge="1" source="ucr8" target="uc_pay" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+    <!-- Order Food → Payment -->
+    <mxCell id="e_pay3" value="«include»" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;dashed=1;fontSize=9;" edge="1" source="ucr10" target="uc_pay" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+    <!-- Generate Invoice (include from Payment) -->
+    <mxCell id="uc_inv" value="«include»&#xa;Generate Invoice"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;fontStyle=2;dashed=1;"
+      vertex="1" parent="1">
+      <mxGeometry x="1000" y="1060" width="160" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="e_inv" value="«include»" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;dashed=1;fontSize=9;" edge="1" source="uc_pay" target="uc_inv" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+    <!-- Send Notification (extend from Payment) -->
+    <mxCell id="uc_notif" value="«extend»&#xa;Send Notification"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;fontStyle=2;dashed=1;"
+      vertex="1" parent="1">
+      <mxGeometry x="1000" y="800" width="160" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="e_notif" value="«extend»" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;dashed=1;fontSize=9;" edge="1" source="uc_notif" target="uc_pay" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+    <!-- Earn Loyalty Points (extend from Payment) -->
+    <mxCell id="uc_earn" value="«extend»&#xa;Earn Loyalty Points"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;fontStyle=2;dashed=1;"
+      vertex="1" parent="1">
+      <mxGeometry x="1000" y="1130" width="160" height="44" as="geometry" />
+    </mxCell>
+    <mxCell id="e_earn" value="«extend»" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;dashed=1;fontSize=9;" edge="1" source="uc_pay" target="uc_earn" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- USE CASES – SUPER ADMIN                        -->
+    <!-- ══════════════════════════════════════════════ -->
+
+    <mxCell id="ucsa1" value="Manage Cities and Hotels"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="620" y="1490" width="210" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ucsa2" value="Assign Roles &amp; Permissions"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="620" y="1554" width="210" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ucsa3" value="Manage Sub-Admin Accounts"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="620" y="1618" width="210" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="e_sa1" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_superadmin" target="ucsa1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_sa2" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_superadmin" target="ucsa2" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_sa3" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_superadmin" target="ucsa3" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- USE CASES – SUB ADMIN                          -->
+    <!-- ══════════════════════════════════════════════ -->
+
+    <mxCell id="ucsb1" value="Manage SPA Services &amp; Schedules"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="920" y="1490" width="220" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ucsb2" value="Manage Restaurant Reservations &amp; Orders"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="920" y="1554" width="220" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ucsb3" value="Manage Room Inventory &amp; Availability"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="920" y="1618" width="220" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ucsb4" value="Confirm / Reject Bookings &amp; Orders"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="920" y="1682" width="220" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ucsb5" value="Handle Catering Inquiries"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="920" y="1746" width="220" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ucsb6" value="Handle Event Inquiries"
+      style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#000000;fontSize=11;"
+      vertex="1" parent="1">
+      <mxGeometry x="920" y="1810" width="220" height="44" as="geometry" />
+    </mxCell>
+
+    <mxCell id="e_sb1" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_subadmin" target="ucsb1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_sb2" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_subadmin" target="ucsb2" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_sb3" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_subadmin" target="ucsb3" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_sb4" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_subadmin" target="ucsb4" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_sb5" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_subadmin" target="ucsb5" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_sb6" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;" edge="1" source="actor_subadmin" target="ucsb6" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- LEGEND                                         -->
+    <!-- ══════════════════════════════════════════════ -->
+    <mxCell id="legend_box" value="Legend" style="text;html=1;strokeColor=#000000;fillColor=#f5f5f5;align=center;verticalAlign=top;spacingTop=6;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="290" y="1360" width="340" height="90" as="geometry" />
+    </mxCell>
+    <mxCell id="leg1" value="Association (Actor → Use Case)" style="endArrow=open;endFill=0;endSize=8;strokeColor=#000000;fontSize=9;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="310" y="1393"/><mxPoint x="360" y="1393"/></Array></mxGeometry>
+    </mxCell>
+    <mxCell id="leg1_label" value="Association (Actor → Use Case)" style="text;html=1;align=left;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="368" y="1386" width="200" height="16" as="geometry" />
+    </mxCell>
+    <mxCell id="leg2_label" value="«include» relationship" style="text;html=1;align=left;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="368" y="1408" width="200" height="16" as="geometry" />
+    </mxCell>
+    <mxCell id="leg3_label" value="«extend» relationship" style="text;html=1;align=left;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="368" y="1426" width="200" height="16" as="geometry" />
+    </mxCell>
+    <mxCell id="leg4_label" value="Generalization (inheritance)" style="text;html=1;align=left;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="368" y="1444" width="200" height="16" as="geometry" />
+    </mxCell>
+
+  </root>
+</mxGraphModel>

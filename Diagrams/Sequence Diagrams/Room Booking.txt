@@ -1,0 +1,45 @@
+@startuml
+actor RegisteredUser
+participant "Booking UI" as UI
+participant "RoomBookingService" as Booking
+participant "RoomInventory" as Room
+database "BookingDB" as DB
+participant "Reservation" as Reservation
+
+RegisteredUser -> UI : searchRooms(checkIn,checkOut)
+activate UI
+
+UI -> Room : checkAvailability()
+activate Room
+Room --> UI : availableRooms
+deactivate Room
+
+RegisteredUser -> UI : selectRoom()
+
+UI -> Booking : createBookingRequest()
+activate Booking
+
+loop each selected day
+    Booking -> Room : isRoomAvailable(date)
+    Room --> Booking : availabilityStatus
+end
+
+alt Room Available
+    Booking -> Reservation : createReservation()
+    activate Reservation
+    Reservation --> Booking : reservationId
+    deactivate Reservation
+
+    Booking -> DB : storeReservation()
+    DB --> Booking : confirmationStored
+
+    Booking --> UI : bookingReferenceNumber
+    UI --> RegisteredUser : Booking Confirmed
+else Room Not Available
+    Booking --> UI : bookingFailed
+    UI --> RegisteredUser : Show Error
+end
+
+deactivate Booking
+deactivate UI
+@enduml

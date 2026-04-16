@@ -1,0 +1,35 @@
+@startuml
+actor RegisteredUser
+participant "Payment UI" as UI
+participant "PaymentService" as Payment
+participant "PaymentGateway" as Gateway
+database "PaymentDB" as DB
+participant "Invoice"
+
+RegisteredUser -> UI : proceedToPayment()
+UI -> Payment : processPayment(amount)
+activate Payment
+
+Payment -> Gateway : initiateTransaction()
+activate Gateway
+Gateway --> Payment : transactionStatus
+deactivate Gateway
+
+alt Payment Successful
+    Payment -> DB : storeTransaction()
+    DB --> Payment : transactionStored
+
+    Payment -> Invoice : generateInvoice()
+    activate Invoice
+    Invoice --> Payment : invoiceGenerated
+    deactivate Invoice
+
+    Payment --> UI : paymentSuccess
+    UI --> RegisteredUser : Confirmation
+else Payment Failed
+    Payment --> UI : paymentFailure
+    UI --> RegisteredUser : Retry Payment
+end
+
+deactivate Payment
+@enduml

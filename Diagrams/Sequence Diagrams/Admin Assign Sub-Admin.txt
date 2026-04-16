@@ -1,0 +1,27 @@
+@startuml
+actor SuperAdmin
+participant "Admin Panel UI" as UI
+participant "AdminService"
+database "AdminDB"
+participant "SubAdminAccount"
+
+SuperAdmin -> UI : login()
+UI -> AdminService : authenticateAdmin()
+
+SuperAdmin -> UI : assignSubAdminRole()
+UI -> AdminService : createSubAdmin(role,city,hotel)
+activate AdminService
+
+AdminService -> SubAdminAccount : createAccount()
+activate SubAdminAccount
+SubAdminAccount --> AdminService : credentials
+deactivate SubAdminAccount
+
+AdminService -> AdminDB : storeAdminDetails()
+AdminDB --> AdminService : stored
+
+AdminService --> UI : assignmentSuccess
+UI --> SuperAdmin : Confirmation
+
+deactivate AdminService
+@enduml

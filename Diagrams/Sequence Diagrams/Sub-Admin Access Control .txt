@@ -1,0 +1,28 @@
+@startuml
+actor SubAdmin
+participant "Admin Dashboard UI" as UI
+participant "AccessControlService" as Access
+database "AdminDB"
+
+SubAdmin -> UI : requestServiceDashboard()
+activate UI
+
+UI -> Access : verifyAccess(serviceType,city)
+activate Access
+
+Access -> AdminDB : fetchAdminPermissions()
+activate AdminDB
+AdminDB --> Access : permissionDetails
+deactivate AdminDB
+
+alt Authorized Service
+    Access --> UI : accessGranted
+    UI --> SubAdmin : openServiceDashboard
+else Unauthorized Access
+    Access --> UI : accessDenied
+    UI --> SubAdmin : displayAccessError
+end
+
+deactivate Access
+deactivate UI
+@enduml

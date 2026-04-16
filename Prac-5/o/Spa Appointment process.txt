@@ -1,0 +1,37 @@
+@startuml
+actor "Registered User" as RU
+participant "Spa Booking Portal" as Portal
+participant "SpaBookingService" as Spa
+participant "Payment Gateway" as Payment
+database "SpaDB" as DB
+participant "Spa Manager Portal" as Manager
+
+RU -> Portal : viewSpaServices()
+activate Portal
+
+RU -> Portal : selectService(date, time)
+Portal -> Spa : requestBooking(details)
+activate Spa
+
+Spa -> Payment : processPayment(amount)
+activate Payment
+Payment --> Spa : paymentSuccess
+deactivate Payment
+
+Spa -> DB : saveBooking(details)
+activate DB
+DB --> Spa : bookingID
+deactivate DB
+
+DB -> Manager : newAppointmentRequest(details)
+activate Manager
+
+Manager -> DB : appointmentConfirmed()
+deactivate Manager
+
+Manager -> RU : confirmation + notification
+
+deactivate Spa
+deactivate Portal
+
+@enduml

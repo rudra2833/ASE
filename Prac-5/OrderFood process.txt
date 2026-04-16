@@ -1,0 +1,40 @@
+@startuml
+actor "Registered User" as RU
+participant "Food Ordering Portal" as Portal
+participant "OrderService" as Order
+participant "Payment Gateway" as Payment
+database "OrderDB" as DB
+participant "Restaurant Manager Portal" as Manager
+
+RU -> Portal : browseMenu
+activate Portal
+
+RU -> Portal : addToCart
+Portal --> RU : cart updated
+
+RU -> Portal : confirmOrder()
+Portal -> Order : placeOrder(details)
+activate Order
+
+Order -> Payment : processPayment(amount)
+activate Payment
+Payment --> Order : paymentSuccess
+deactivate Payment
+
+Order -> DB : saveOrder(details)
+activate DB
+DB --> Order : getting orderID
+deactivate DB
+
+DB -> Manager : newOrderRequest(details)
+activate Manager
+
+Manager -> DB : order Confirmed
+deactivate Manager
+
+Manager -> RU : confirmation + notification
+
+deactivate Order
+deactivate Portal
+
+@enduml

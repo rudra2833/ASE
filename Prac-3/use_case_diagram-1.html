@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Use Case Diagram – Luxury Resort Management Platform</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #f0f4f8; font-family: 'Segoe UI', sans-serif; padding: 20px; }
+  h2 { text-align: center; margin-bottom: 10px; font-size: 15px; color: #1a2533; font-weight: 700; letter-spacing: 0.5px; }
+  .subtitle { text-align: center; font-size: 10px; color: #666; margin-bottom: 16px; }
+  svg text { font-family: 'Segoe UI', Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h2>Use Case Diagram – Integrated Luxury Resort & Hospitality Experience Management Platform</h2>
+<p class="subtitle">Version 1.0 | Prepared by Vraj Prajapati (25MCE020) & Rudra Patel (25MCE023) | Nirma University</p>
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1780" viewBox="0 0 1400 1780" style="display:block;margin:auto;background:white;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,0.12);">
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333"/>
+    </marker>
+    <marker id="arrow-open" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="none" stroke="#333" stroke-width="1"/>
+    </marker>
+    <marker id="arrow-gray" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#888"/>
+    </marker>
+  </defs>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- SYSTEM BOUNDARY                                          -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <rect x="280" y="30" width="1060" height="1730" rx="10" ry="10"
+        fill="#fafbff" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="none"/>
+  <text x="810" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af" letter-spacing="1">
+    «system»  Luxury Resort &amp; Hospitality Management Platform
+  </text>
+
+  <!-- ─────────────────── SECTION LABELS ─────────────────── -->
+  <!-- Guest User Section -->
+  <rect x="295" y="72" width="1030" height="348" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="6,3"/>
+  <text x="310" y="90" font-size="10" fill="#3b82f6" font-weight="600" font-style="italic">Guest User Functions</text>
+
+  <!-- Registered User Section -->
+  <rect x="295" y="432" width="1030" height="940" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" stroke-dasharray="6,3"/>
+  <text x="310" y="450" font-size="10" fill="#16a34a" font-weight="600" font-style="italic">Registered User Functions</text>
+
+  <!-- Admin Section -->
+  <rect x="295" y="1384" width="1030" height="358" rx="6" fill="#fdf4ff" stroke="#d8b4fe" stroke-width="1.2" stroke-dasharray="6,3"/>
+  <text x="310" y="1402" font-size="10" fill="#7c3aed" font-weight="600" font-style="italic">Admin Functions</text>
+
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  ACTOR: Guest User                                       -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- Stick figure -->
+  <circle cx="100" cy="235" r="18" stroke="#1e40af" stroke-width="2" fill="#dbeafe"/>
+  <line x1="100" y1="253" x2="100" y2="310" stroke="#1e40af" stroke-width="2"/>
+  <line x1="100" y1="270" x2="72" y2="292" stroke="#1e40af" stroke-width="2"/>
+  <line x1="100" y1="270" x2="128" y2="292" stroke="#1e40af" stroke-width="2"/>
+  <line x1="100" y1="310" x2="78" y2="338" stroke="#1e40af" stroke-width="2"/>
+  <line x1="100" y1="310" x2="122" y2="338" stroke="#1e40af" stroke-width="2"/>
+  <text x="100" y="356" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">Guest User</text>
+  <text x="100" y="370" text-anchor="middle" font-size="9" fill="#3b82f6">(Unregistered)</text>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  ACTOR: Registered User                                  -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <circle cx="100" cy="855" r="18" stroke="#15803d" stroke-width="2" fill="#dcfce7"/>
+  <line x1="100" y1="873" x2="100" y2="930" stroke="#15803d" stroke-width="2"/>
+  <line x1="100" y1="890" x2="72" y2="912" stroke="#15803d" stroke-width="2"/>
+  <line x1="100" y1="890" x2="128" y2="912" stroke="#15803d" stroke-width="2"/>
+  <line x1="100" y1="930" x2="78" y2="958" stroke="#15803d" stroke-width="2"/>
+  <line x1="100" y1="930" x2="122" y2="958" stroke="#15803d" stroke-width="2"/>
+  <text x="100" y="976" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Registered</text>
+  <text x="100" y="990" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">User</text>
+
+  <!-- generalization arrow: Guest → Registered (Registered inherits Guest) -->
+  <line x1="100" y1="390" x2="100" y2="820" stroke="#555" stroke-width="1.5" stroke-dasharray="none"/>
+  <polygon points="100,820 93,806 107,806" fill="none" stroke="#555" stroke-width="1.5"/>
+  <text x="60" y="615" font-size="9" fill="#555" transform="rotate(-90,60,615)">«extends»</text>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  ACTOR: Admin (parent)                                   -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <circle cx="100" cy="1556" r="18" stroke="#6d28d9" stroke-width="2" fill="#ede9fe"/>
+  <line x1="100" y1="1574" x2="100" y2="1631" stroke="#6d28d9" stroke-width="2"/>
+  <line x1="100" y1="1591" x2="72" y2="1613" stroke="#6d28d9" stroke-width="2"/>
+  <line x1="100" y1="1591" x2="128" y2="1613" stroke="#6d28d9" stroke-width="2"/>
+  <line x1="100" y1="1631" x2="78" y2="1659" stroke="#6d28d9" stroke-width="2"/>
+  <line x1="100" y1="1631" x2="122" y2="1659" stroke="#6d28d9" stroke-width="2"/>
+  <text x="100" y="1677" text-anchor="middle" font-size="12" font-weight="700" fill="#6d28d9">Admin</text>
+
+  <!-- Sub-actors inside system boundary -->
+  <!-- Super Admin -->
+  <circle cx="450" cy="1418" r="14" stroke="#7c3aed" stroke-width="1.8" fill="#f5f3ff"/>
+  <line x1="450" y1="1432" x2="450" y2="1470" stroke="#7c3aed" stroke-width="1.8"/>
+  <line x1="450" y1="1445" x2="430" y2="1462" stroke="#7c3aed" stroke-width="1.8"/>
+  <line x1="450" y1="1445" x2="470" y2="1462" stroke="#7c3aed" stroke-width="1.8"/>
+  <line x1="450" y1="1470" x2="435" y2="1490" stroke="#7c3aed" stroke-width="1.8"/>
+  <line x1="450" y1="1470" x2="465" y2="1490" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="450" y="1504" text-anchor="middle" font-size="11" font-weight="700" fill="#6d28d9">Super Admin</text>
+
+  <!-- Sub Admin -->
+  <circle cx="450" cy="1618" r="14" stroke="#7c3aed" stroke-width="1.8" fill="#f5f3ff"/>
+  <line x1="450" y1="1632" x2="450" y2="1670" stroke="#7c3aed" stroke-width="1.8"/>
+  <line x1="450" y1="1645" x2="430" y2="1662" stroke="#7c3aed" stroke-width="1.8"/>
+  <line x1="450" y1="1645" x2="470" y2="1662" stroke="#7c3aed" stroke-width="1.8"/>
+  <line x1="450" y1="1670" x2="435" y2="1690" stroke="#7c3aed" stroke-width="1.8"/>
+  <line x1="450" y1="1670" x2="465" y2="1690" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="450" y="1704" text-anchor="middle" font-size="11" font-weight="700" fill="#6d28d9">Sub Admin</text>
+
+  <!-- Admin generalization lines to Super/Sub Admin -->
+  <line x1="128" y1="1556" x2="420" y2="1440" stroke="#6d28d9" stroke-width="1.5"/>
+  <polygon points="420,1440 410,1430 424,1428" fill="none" stroke="#6d28d9" stroke-width="1.5"/>
+  <line x1="128" y1="1580" x2="420" y2="1625" stroke="#6d28d9" stroke-width="1.5"/>
+  <polygon points="420,1625 408,1618 422,1612" fill="none" stroke="#6d28d9" stroke-width="1.5"/>
+
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  USE CASES – GUEST USER                                  -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+
+  <!-- helper macro: ellipse at (cx,cy) text lines -->
+  <!-- UC1: View SPA & Wellness Services -->
+  <ellipse cx="560" cy="100" rx="115" ry="24" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="560" y="97" text-anchor="middle" font-size="11" fill="#1e3a8a">View SPA &amp; Wellness</text>
+  <text x="560" y="110" text-anchor="middle" font-size="11" fill="#1e3a8a">Services</text>
+  <line x1="128" y1="220" x2="440" y2="107" stroke="#1e40af" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC2: View Room Details -->
+  <ellipse cx="560" cy="158" rx="115" ry="22" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="560" y="163" text-anchor="middle" font-size="11" fill="#1e3a8a">View Room Details</text>
+  <line x1="128" y1="228" x2="440" y2="162" stroke="#1e40af" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC3: View Restaurants -->
+  <ellipse cx="560" cy="210" rx="115" ry="22" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="560" y="215" text-anchor="middle" font-size="11" fill="#1e3a8a">View Restaurants</text>
+  <line x1="128" y1="240" x2="440" y2="214" stroke="#1e40af" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC4: View Events & Wedding Services -->
+  <ellipse cx="560" cy="260" rx="115" ry="22" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="560" y="257" text-anchor="middle" font-size="11" fill="#1e3a8a">View Events &amp;</text>
+  <text x="560" y="270" text-anchor="middle" font-size="11" fill="#1e3a8a">Wedding Services</text>
+  <line x1="128" y1="252" x2="440" y2="261" stroke="#1e40af" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC5: Search Available Rooms -->
+  <ellipse cx="560" cy="314" rx="115" ry="22" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="560" y="311" text-anchor="middle" font-size="11" fill="#1e3a8a">Search Available</text>
+  <text x="560" y="324" text-anchor="middle" font-size="11" fill="#1e3a8a">Rooms</text>
+  <line x1="128" y1="265" x2="440" y2="310" stroke="#1e40af" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC6: Register Account -->
+  <ellipse cx="560" cy="366" rx="115" ry="22" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="560" y="371" text-anchor="middle" font-size="11" fill="#1e3a8a">Register Account</text>
+  <line x1="128" y1="280" x2="440" y2="362" stroke="#1e40af" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC7: Login -->
+  <ellipse cx="820" cy="366" rx="90" ry="22" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="820" y="371" text-anchor="middle" font-size="11" fill="#1e3a8a">Login</text>
+  <line x1="128" y1="290" x2="726" y2="366" stroke="#1e40af" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC8: Validate Credentials (include from Login) -->
+  <ellipse cx="1090" cy="366" rx="110" ry="22" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="1090" y="363" text-anchor="middle" font-size="10" fill="#0c4a6e">«include»</text>
+  <text x="1090" y="376" text-anchor="middle" font-size="11" fill="#1e3a8a">Validate Credentials</text>
+  <line x1="910" y1="366" x2="976" y2="366" stroke="#0369a1" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arrow-gray)"/>
+  <text x="940" y="358" text-anchor="middle" font-size="9" fill="#0369a1">«include»</text>
+
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  USE CASES – REGISTERED USER                            -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+
+  <!-- Row helper: left column x=560, right col x=820, far right x=1090 -->
+
+  <!-- UC-R1: Manage Profile -->
+  <ellipse cx="560" cy="470" rx="115" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="560" y="475" text-anchor="middle" font-size="11" fill="#14532d">Manage Profile</text>
+  <line x1="128" y1="840" x2="440" y2="477" stroke="#15803d" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC-R2: View Loyalty Points -->
+  <ellipse cx="560" cy="524" rx="115" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="560" y="529" text-anchor="middle" font-size="11" fill="#14532d">View Loyalty Points</text>
+  <line x1="128" y1="848" x2="440" y2="528" stroke="#15803d" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC-R3: Redeem Loyalty Points -->
+  <ellipse cx="560" cy="578" rx="115" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="560" y="583" text-anchor="middle" font-size="11" fill="#14532d">Redeem Loyalty Points</text>
+  <line x1="128" y1="856" x2="440" y2="581" stroke="#15803d" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC-R4: Book Room -->
+  <ellipse cx="560" cy="638" rx="115" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="560" y="643" text-anchor="middle" font-size="11" fill="#14532d">Book Room</text>
+  <line x1="128" y1="864" x2="440" y2="641" stroke="#15803d" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC-R4b: Check Room Availability (include) -->
+  <ellipse cx="820" cy="638" rx="120" ry="22" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="820" y="635" text-anchor="middle" font-size="10" fill="#16a34a">«include»</text>
+  <text x="820" y="648" text-anchor="middle" font-size="11" fill="#14532d">Check Room Availability</text>
+  <line x1="676" y1="638" x2="696" y2="638" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arrow-gray)"/>
+  <text x="686" y="630" text-anchor="middle" font-size="9" fill="#16a34a">«include»</text>
+
+  <!-- UC-R5: Cancel Room Booking -->
+  <ellipse cx="560" cy="694" rx="115" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="560" y="691" text-anchor="middle" font-size="11" fill="#14532d">Cancel Room</text>
+  <text x="560" y="704" text-anchor="middle" font-size="11" fill="#14532d">Booking</text>
+  <line x1="128" y1="870" x2="440" y2="696" stroke="#15803d" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC-R6: Book SPA Appointment -->
+  <ellipse cx="560" cy="754" rx="115" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="560" y="751" text-anchor="middle" font-size="11" fill="#14532d">Book SPA</text>
+  <text x="560" y="764" text-anchor="middle" font-size="11" fill="#14532d">Appointment</text>
+  <line x1="128" y1="876" x2="440" y2="757" stroke="#15803d" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC-R6b: Check SPA Slots (include) -->
+  <ellipse cx="820" cy="754" rx="120" ry="22" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="820" y="751" text-anchor="middle" font-size="10" fill="#16a34a">«include»</text>
+  <text x="820" y="764" text-anchor="middle" font-size="11" fill="#14532d">Check SPA Slot Availability</text>
+  <line x1="676" y1="754" x2="696" y2="754" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arrow-gray)"/>
+  <text x="686" y="746" text-anchor="middle" font-size="9" fill="#16a34a">«include»</text>
+
+  <!-- UC-R7: Cancel SPA Appointment -->
+  <ellipse cx="560" cy="812" rx="115" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="560" y="809" text-anchor="middle" font-size="11" fill="#14532d">Cancel SPA</text>
+  <text x="560" y="822" text-anchor="middle" font-size="11" fill="#14532d">Appointment</text>
+  <line x1="128" y1="882" x2="440" y2="815" stroke="#15803d" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC-R8: Reserve Dine-in Table -->
+  <ellipse cx="560" cy="870" rx="115" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="560" y="867" text-anchor="middle" font-size="11" fill="#14532d">Reserve Dine-in</text>
+  <text x="560" y="880" text-anchor="middle" font-size="11" fill="#14532d">Table</text>
+  <line x1="128" y1="890" x2="440" y2="873" stroke="#15803d" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC-R9: Browse Menu -->
+  <ellipse cx="560" cy="926" rx="115" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="560" y="931" text-anchor="middle" font-size="11" fill="#14532d">Browse Menu</text>
+  <line x1="128" y1="898" x2="440" y2="929" stroke="#15803d" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC-R10: Order Food Online -->
+  <ellipse cx="560" cy="980" rx="115" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="560" y="985" text-anchor="middle" font-size="11" fill="#14532d">Order Food Online</text>
+  <line x1="128" y1="906" x2="440" y2="983" stroke="#15803d" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC-R11: Track Food Order -->
+  <ellipse cx="560" cy="1034" rx="115" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="560" y="1039" text-anchor="middle" font-size="11" fill="#14532d">Track Food Order</text>
+  <line x1="128" y1="914" x2="440" y2="1037" stroke="#15803d" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC-R12: Submit Event & Wedding Inquiry -->
+  <ellipse cx="560" cy="1090" rx="115" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="560" y="1087" text-anchor="middle" font-size="11" fill="#14532d">Submit Event &amp;</text>
+  <text x="560" y="1100" text-anchor="middle" font-size="11" fill="#14532d">Wedding Inquiry</text>
+  <line x1="128" y1="920" x2="440" y2="1093" stroke="#15803d" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC-R13: Submit Off-Site Catering Inquiry -->
+  <ellipse cx="560" cy="1148" rx="115" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="560" y="1145" text-anchor="middle" font-size="11" fill="#14532d">Submit Off-Site</text>
+  <text x="560" y="1158" text-anchor="middle" font-size="11" fill="#14532d">Catering Inquiry</text>
+  <line x1="128" y1="928" x2="440" y2="1151" stroke="#15803d" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC-R14: Logout -->
+  <ellipse cx="560" cy="1206" rx="115" ry="22" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="560" y="1211" text-anchor="middle" font-size="11" fill="#14532d">Logout</text>
+  <line x1="128" y1="936" x2="440" y2="1209" stroke="#15803d" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  PAYMENT (shared include target)                         -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <ellipse cx="1090" cy="830" rx="100" ry="26" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="1090" y="834" text-anchor="middle" font-size="12" font-weight="700" fill="#713f12">Payment</text>
+
+  <!-- Redeem → Payment -->
+  <line x1="676" y1="578" x2="980" y2="810" stroke="#ca8a04" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#arrow-gray)"/>
+  <text x="810" y="685" font-size="9" fill="#92400e" transform="rotate(-18,810,685)">«include»</text>
+
+  <!-- Reserve Dine-in → Payment -->
+  <line x1="676" y1="875" x2="980" y2="840" stroke="#ca8a04" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#arrow-gray)"/>
+  <text x="800" y="852" font-size="9" fill="#92400e">«include»</text>
+
+  <!-- Order Food Online → Payment -->
+  <line x1="676" y1="980" x2="982" y2="852" stroke="#ca8a04" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#arrow-gray)"/>
+  <text x="806" y="927" font-size="9" fill="#92400e" transform="rotate(-28,806,927)">«include»</text>
+
+  <!-- Payment → Invoice -->
+  <ellipse cx="1090" cy="960" rx="100" ry="22" fill="#fef3c7" stroke="#d97706" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="1090" y="957" text-anchor="middle" font-size="10" fill="#92400e">«include»</text>
+  <text x="1090" y="970" text-anchor="middle" font-size="11" font-weight="600" fill="#78350f">Generate Invoice</text>
+  <line x1="1090" y1="856" x2="1090" y2="936" stroke="#d97706" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arrow-gray)"/>
+  <text x="1100" y="898" font-size="9" fill="#d97706">«include»</text>
+
+  <!-- Payment → Notifications -->
+  <ellipse cx="1090" cy="714" rx="100" ry="22" fill="#fef3c7" stroke="#d97706" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="1090" y="711" text-anchor="middle" font-size="10" fill="#92400e">«extend»</text>
+  <text x="1090" y="724" text-anchor="middle" font-size="11" font-weight="600" fill="#78350f">Send Notification</text>
+  <line x1="1090" y1="736" x2="1090" y2="804" stroke="#d97706" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arrow-gray)"/>
+  <text x="1100" y="770" font-size="9" fill="#d97706">«extend»</text>
+
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  USE CASES – SUPER ADMIN                                 -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+
+  <!-- UC-SA1: Manage Cities and Hotels -->
+  <ellipse cx="760" cy="1430" rx="135" ry="22" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="760" y="1435" text-anchor="middle" font-size="11" fill="#3b0764">Manage Cities and Hotels</text>
+  <line x1="465" y1="1435" x2="620" y2="1432" stroke="#7c3aed" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC-SA2: Assign Roles & Permissions -->
+  <ellipse cx="760" cy="1488" rx="135" ry="22" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="760" y="1493" text-anchor="middle" font-size="11" fill="#3b0764">Assign Roles &amp; Permissions</text>
+  <line x1="465" y1="1442" x2="620" y2="1490" stroke="#7c3aed" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC-SA3: Manage Sub-Admin Accounts -->
+  <ellipse cx="760" cy="1546" rx="135" ry="22" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="760" y="1543" text-anchor="middle" font-size="11" fill="#3b0764">Manage Sub-Admin</text>
+  <text x="760" y="1556" text-anchor="middle" font-size="11" fill="#3b0764">Accounts</text>
+  <line x1="465" y1="1448" x2="620" y2="1548" stroke="#7c3aed" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  USE CASES – SUB ADMIN                                   -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+
+  <!-- UC-SBA1: Manage SPA Services & Schedules -->
+  <ellipse cx="1000" cy="1430" rx="145" ry="22" fill="#fae8ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="1000" y="1427" text-anchor="middle" font-size="11" fill="#3b0764">Manage SPA Services</text>
+  <text x="1000" y="1440" text-anchor="middle" font-size="11" fill="#3b0764">&amp; Schedules</text>
+  <line x1="465" y1="1628" x2="850" y2="1436" stroke="#7c3aed" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC-SBA2: Manage Restaurant Reservations & Orders -->
+  <ellipse cx="1000" cy="1490" rx="145" ry="22" fill="#fae8ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="1000" y="1487" text-anchor="middle" font-size="11" fill="#3b0764">Manage Restaurant</text>
+  <text x="1000" y="1500" text-anchor="middle" font-size="11" fill="#3b0764">Reservations &amp; Orders</text>
+  <line x1="465" y1="1634" x2="850" y2="1494" stroke="#7c3aed" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC-SBA3: Manage Room Inventory & Availability -->
+  <ellipse cx="1000" cy="1550" rx="145" ry="22" fill="#fae8ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="1000" y="1547" text-anchor="middle" font-size="11" fill="#3b0764">Manage Room Inventory</text>
+  <text x="1000" y="1560" text-anchor="middle" font-size="11" fill="#3b0764">&amp; Availability</text>
+  <line x1="465" y1="1640" x2="850" y2="1553" stroke="#7c3aed" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC-SBA4: Confirm/Reject Bookings & Orders -->
+  <ellipse cx="1000" cy="1612" rx="145" ry="22" fill="#fae8ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="1000" y="1609" text-anchor="middle" font-size="11" fill="#3b0764">Confirm / Reject</text>
+  <text x="1000" y="1622" text-anchor="middle" font-size="11" fill="#3b0764">Bookings &amp; Orders</text>
+  <line x1="465" y1="1648" x2="850" y2="1614" stroke="#7c3aed" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC-SBA5: Handle Catering Inquiries -->
+  <ellipse cx="1000" cy="1672" rx="145" ry="22" fill="#fae8ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="1000" y="1677" text-anchor="middle" font-size="11" fill="#3b0764">Handle Catering Inquiries</text>
+  <line x1="465" y1="1658" x2="850" y2="1674" stroke="#7c3aed" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- UC-SBA6: Handle Event Inquiries -->
+  <ellipse cx="1000" cy="1728" rx="145" ry="22" fill="#fae8ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="1000" y="1733" text-anchor="middle" font-size="11" fill="#3b0764">Handle Event Inquiries</text>
+  <line x1="465" y1="1666" x2="850" y2="1730" stroke="#7c3aed" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  LEGEND                                                  -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <rect x="300" y="1260" width="370" height="108" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="485" y="1280" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Legend</text>
+
+  <!-- solid line -->
+  <line x1="318" y1="1298" x2="368" y2="1298" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="378" y="1302" font-size="10" fill="#334155">Association (Actor → Use Case)</text>
+
+  <!-- dashed -->
+  <line x1="318" y1="1320" x2="368" y2="1320" stroke="#555" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arrow-gray)"/>
+  <text x="378" y="1324" font-size="10" fill="#334155">«include» relationship</text>
+
+  <!-- extend dashed -->
+  <line x1="318" y1="1342" x2="368" y2="1342" stroke="#d97706" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arrow-gray)"/>
+  <text x="378" y="1346" font-size="10" fill="#334155">«extend» relationship</text>
+
+  <!-- generalization -->
+  <line x1="318" y1="1355" x2="368" y2="1355" stroke="#555" stroke-width="1.5"/>
+  <polygon points="368,1355 358,1350 358,1360" fill="none" stroke="#555" stroke-width="1.5"/>
+  <text x="378" y="1359" font-size="10" fill="#334155">Generalization (inheritance)</text>
+
+</svg>
+</body>
+</html>

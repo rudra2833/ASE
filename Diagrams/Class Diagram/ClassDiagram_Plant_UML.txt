@@ -1,0 +1,309 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+'========================
+' USER MANAGEMENT
+'========================
+
+package "User Management" {
+
+class User {
+    - userId : int
+    - name : string
+    - email : string
+    - password : string
+    - phone : string
+    - role : string
+    - loyaltyPoints : int
+
+    + register()
+    + login()
+    + logout()
+    + manageProfile()
+}
+
+class GuestUser {
+    + searchRooms()
+    + viewSpaServices()
+    + viewRestaurants()
+    + viewEvents()
+    + registerAccount()
+}
+
+class RegisteredUser {
+    + viewLoyaltyPoints()
+    + redeemLoyaltyPoints()
+    + bookRoom()
+    + cancelRoomBooking()
+    + bookSpaAppointment()
+    + cancelSpaAppointment()
+    + reserveTable()
+    + browseMenu()
+    + orderFood()
+    + trackFoodOrder()
+    + submitEventInquiry()
+    + submitCateringInquiry()
+}
+
+class AuthService {
+    + validateCredentials()
+    + authorizeUser()
+    + manageSession()
+}
+
+User <|-- GuestUser
+User <|-- RegisteredUser
+User ..> AuthService : uses
+
+}
+
+'========================
+' ADMIN MANAGEMENT
+'========================
+
+package "Admin Management" {
+
+class Admin {
+    - adminId : int
+    - name : string
+    - email : string
+    - password : string
+}
+
+class SuperAdmin {
+    + manageCities()
+    + manageHotels()
+    + assignRoles()
+    + manageSubAdmins()
+}
+
+class SubAdmin {
+    - serviceType : string
+
+    + manageRoomInventory()
+    + manageSpaServices()
+    + manageRestaurantReservations()
+    + manageEvents()
+    + manageCatering()
+    + confirmBookings()
+    + rejectBookings()
+}
+
+Admin <|-- SuperAdmin
+Admin <|-- SubAdmin
+
+}
+
+'========================
+' HOTEL INFRASTRUCTURE
+'========================
+
+package "Hotel Infrastructure" {
+
+class City {
+    - cityId : int
+    - cityName : string
+}
+
+class Hotel {
+    - hotelId : int
+    - hotelName : string
+    - location : string
+    - rating : int
+}
+
+class Room {
+    - roomId : int
+    - roomCategory : string
+    - price : double
+    - availability : boolean
+}
+
+class Restaurant {
+    - restaurantId : int
+    - cuisineType : string
+    - operatingHours : string
+}
+
+class EventVenue {
+    - venueId : int
+    - capacity : int
+    - services : string
+}
+
+class SpaService {
+    - serviceId : int
+    - serviceName : string
+    - description : string
+    - duration : int
+    - price : double
+}
+
+City "1" o-- "many" Hotel
+Hotel "1" *-- "many" Room
+Hotel "1" o-- "many" Restaurant
+Hotel "1" o-- "many" EventVenue
+Hotel "1" o-- "many" SpaService
+
+}
+
+'========================
+' BOOKINGS & SERVICES
+'========================
+
+package "Booking & Services" {
+
+class RoomBooking {
+    - bookingId : int
+    - checkInDate : date
+    - checkOutDate : date
+    - status : string
+    - bookingReference : string
+
+    + createBooking()
+    + cancelBooking()
+}
+
+class SpaBooking {
+    - bookingId : int
+    - date : date
+    - timeSlot : string
+    - status : string
+
+    + bookService()
+    + cancelService()
+}
+
+class TableReservation {
+    - reservationId : int
+    - date : date
+    - time : string
+    - guests : int
+    - status : string
+}
+
+class MenuItem {
+    - itemId : int
+    - name : string
+    - price : double
+}
+
+class FoodOrder {
+    - orderId : int
+    - deliveryAddress : string
+    - status : string
+
+    + placeOrder()
+    + trackOrder()
+}
+
+class EventInquiry {
+    - inquiryId : int
+    - eventType : string
+    - guestCount : int
+    - eventDate : date
+    - status : string
+}
+
+class CateringInquiry {
+    - inquiryId : int
+    - eventType : string
+    - guestCount : int
+    - location : string
+    - serviceDuration : int
+    - status : string
+}
+
+}
+
+'========================
+' PAYMENT SYSTEM
+'========================
+
+package "Payment & Loyalty" {
+
+class Payment {
+    - paymentId : int
+    - amount : double
+    - paymentMethod : string
+    - paymentStatus : string
+
+    + processPayment()
+    + refundPayment()
+}
+
+class Invoice {
+    - invoiceId : int
+    - date : date
+    - totalAmount : double
+
+    + generateInvoice()
+}
+
+class LoyaltyAccount {
+    - pointsBalance : int
+
+    + earnPoints()
+    + redeemPoints()
+}
+
+}
+
+'========================
+' NOTIFICATION
+'========================
+
+package "Notification System" {
+
+class Notification {
+    - notificationId : int
+    - message : string
+
+    + sendEmail()
+}
+
+}
+
+'========================
+' RELATIONSHIPS
+'========================
+
+RegisteredUser --> RoomBooking
+RegisteredUser --> SpaBooking
+RegisteredUser --> TableReservation
+RegisteredUser --> FoodOrder
+RegisteredUser --> EventInquiry
+RegisteredUser --> CateringInquiry
+
+Restaurant --> MenuItem
+Restaurant --> TableReservation
+
+RoomBooking --> Room
+SpaBooking --> SpaService
+FoodOrder --> MenuItem
+
+RoomBooking --> Payment
+SpaBooking --> Payment
+FoodOrder --> Payment
+
+Payment --> Invoice
+
+RegisteredUser --> LoyaltyAccount
+
+Payment --> Notification
+RoomBooking --> Notification
+SpaBooking --> Notification
+FoodOrder --> Notification
+
+SuperAdmin --> City
+SuperAdmin --> Hotel
+SuperAdmin --> SubAdmin
+
+SubAdmin --> Room
+SubAdmin --> SpaService
+SubAdmin --> Restaurant
+SubAdmin --> EventInquiry
+SubAdmin --> CateringInquiry
+
+@enduml

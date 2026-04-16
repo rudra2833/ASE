@@ -1,0 +1,52 @@
+@startuml
+actor "Registered User" as RU
+participant "Room Booking Portal" as Portal
+participant "RoomBookingService" as Booking
+participant "Payment Gateway" as Payment
+database "RoomDB" as RoomDB
+database "BookingDB" as DB
+participant "Hotel Manager Portal" as Manager
+
+RU -> Portal : searchRooms(checkIn, checkOut)
+activate Portal
+
+RU -> Portal : selectRoom(roomType, guests)
+Portal -> Booking : createBookingRequest(details)
+activate Booking
+
+loop each selected day
+    Booking -> RoomDB : checkRoomAvailability(date)
+    activate RoomDB
+    RoomDB --> Booking : availabilityStatus
+    deactivate RoomDB
+end
+
+alt [Room Available]
+
+    Booking -> Payment : processPayment(amount)
+    activate Payment
+    Payment --> Booking : paymentSuccess
+    deactivate Payment
+
+    Booking -> DB : storeReservation(details)
+    activate DB
+    DB --> Booking : bookingID
+    DB -> Manager : newBookingNotification(details)
+    activate Manager
+    deactivate Manager
+    deactivate DB
+
+    Booking --> Portal : bookingConfirmed
+    Portal --> RU : confirmation + notification
+
+else [Room Not Available]
+
+    Booking --> Portal : bookingFailed
+    Portal --> RU : Select Another Room
+
+end
+
+deactivate Booking
+deactivate Portal
+
+@enduml

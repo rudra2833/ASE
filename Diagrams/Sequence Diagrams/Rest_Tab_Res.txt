@@ -1,0 +1,30 @@
+@startuml
+actor RegisteredUser
+participant "Restaurant UI" as UI
+participant "ReservationService" as Reservation
+participant "RestaurantAdmin" as Admin
+database "RestaurantDB" as DB
+
+RegisteredUser -> UI : viewRestaurants()
+UI -> Reservation : getRestaurantDetails()
+
+RegisteredUser -> UI : reserveTable(date,time,guests)
+UI -> Reservation : createReservationRequest()
+activate Reservation
+
+Reservation -> Admin : checkTableAvailability()
+Admin --> Reservation : approvalStatus
+
+alt Approved
+    Reservation -> DB : storeReservation()
+    DB --> Reservation : reservationSaved
+
+    Reservation --> UI : reservationConfirmed
+    UI --> RegisteredUser : Confirmation
+else Rejected
+    Reservation --> UI : reservationRejected
+    UI --> RegisteredUser : Reservation Denied
+end
+
+deactivate Reservation
+@enduml.

@@ -1,0 +1,33 @@
+@startuml
+actor RegisteredUser
+participant "Food Ordering UI" as UI
+participant "OrderService" as Order
+participant "RestaurantManager" as Manager
+database "OrderDB" as DB
+participant "FoodOrder"
+
+RegisteredUser -> UI : browseMenu()
+UI -> Order : getMenuItems()
+
+RegisteredUser -> UI : addItemsToCart()
+RegisteredUser -> UI : placeOrder()
+
+UI -> Order : createOrder()
+activate Order
+
+Order -> FoodOrder : generateOrder()
+activate FoodOrder
+FoodOrder --> Order : orderId
+deactivate FoodOrder
+
+Order -> Manager : confirmOrder()
+Manager --> Order : orderAccepted
+
+Order -> DB : storeOrder()
+DB --> Order : orderStored
+
+Order --> UI : orderConfirmation
+UI --> RegisteredUser : Order Placed
+
+deactivate Order
+@enduml

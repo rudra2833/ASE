@@ -1,0 +1,38 @@
+@startuml
+title Food Ordering Process - Activity Diagram
+
+start
+
+:Browse Menu;
+
+:Add Items to Cart;
+
+:Cart Updated;
+
+:Confirm Order;
+
+:Place Order Details;
+
+:Process Payment;
+
+if (Payment Successful?) then (Yes)
+
+  :Save Order Details;
+
+  :Generate Order ID;
+
+  :Send New Order Request to Restaurant Manager;
+
+  :Restaurant Confirms Order;
+
+  :Send Confirmation and Notification to User;
+
+else (No)
+
+  :Display Payment Failure Message;
+
+endif
+
+stop
+
+@enduml

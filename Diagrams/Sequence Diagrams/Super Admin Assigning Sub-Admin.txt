@@ -1,0 +1,35 @@
+@startuml
+actor SuperAdmin
+participant "Admin Control Panel" as UI
+participant "AdminService"
+database "AdminDB"
+participant "SubAdminAccount"
+participant "AuditLog"
+
+SuperAdmin -> UI : assignSubAdmin(service,city,hotel)
+activate UI
+
+UI -> AdminService : createSubAdminRole()
+activate AdminService
+
+AdminService -> SubAdminAccount : generateCredentials()
+activate SubAdminAccount
+SubAdminAccount --> AdminService : username,password
+deactivate SubAdminAccount
+
+AdminService -> AdminDB : storeSubAdminDetails()
+activate AdminDB
+AdminDB --> AdminService : recordStored
+deactivate AdminDB
+
+AdminService -> AuditLog : logRoleAssignment()
+activate AuditLog
+AuditLog --> AdminService : logSaved
+deactivate AuditLog
+
+AdminService --> UI : assignmentSuccess
+UI --> SuperAdmin : confirmation
+
+deactivate AdminService
+deactivate UI
+@enduml

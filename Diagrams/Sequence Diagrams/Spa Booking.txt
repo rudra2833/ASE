@@ -1,0 +1,37 @@
+@startuml
+actor RegisteredUser
+participant "Spa Booking UI" as UI
+participant "SpaBookingService" as Spa
+participant "SpaManager" as Manager
+database "SpaDB" as DB
+participant "SpaReservation"
+
+RegisteredUser -> UI : viewSpaServices()
+UI -> Spa : getSpaServices()
+
+RegisteredUser -> UI : selectService(date,time)
+UI -> Spa : requestBooking()
+activate Spa
+
+Spa -> Manager : checkSlotAvailability()
+Manager --> Spa : slotStatus
+
+alt Slot Available
+    Spa -> SpaReservation : createSpaReservation()
+    activate SpaReservation
+    SpaReservation --> Spa : reservationId
+    deactivate SpaReservation
+
+
+    Spa -> DB : saveBooking()
+    DB --> Spa : bookingStored
+
+    Spa --> UI : bookingConfirmed
+    UI --> RegisteredUser : Confirmation Message
+else Slot Not Available
+    Spa --> UI : bookingRejected
+    UI --> RegisteredUser : Select Another Slot
+end
+
+deactivate Spa
+@enduml

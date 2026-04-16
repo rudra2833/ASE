@@ -1,0 +1,29 @@
+@startuml
+actor SuperAdmin
+participant "Admin Control Panel" as UI
+participant "AdminService"
+database "SystemDB"
+participant "AuditLog"
+
+SuperAdmin -> UI : openCityHotelManagement()
+activate UI
+
+UI -> AdminService : createOrUpdateCityHotel()
+activate AdminService
+
+AdminService -> SystemDB : storeCityHotelDetails()
+activate SystemDB
+SystemDB --> AdminService : success
+deactivate SystemDB
+
+AdminService -> AuditLog : recordAdminAction()
+activate AuditLog
+AuditLog --> AdminService : logStored
+deactivate AuditLog
+
+AdminService --> UI : operationSuccess
+UI --> SuperAdmin : confirmation
+
+deactivate AdminService
+deactivate UI
+@enduml
